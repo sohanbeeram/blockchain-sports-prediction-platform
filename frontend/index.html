@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Sports Prediction Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Blockchain Sports Prediction Platform</h1>
+    <p>Predict game winners. Every pick is recorded on the blockchain, and the
+       leaderboard ranks users by prediction accuracy.</p>
+    <div class="wallet-bar">
+      <button id="connectBtn">Connect Wallet</button>
+      <span id="walletStatus">Wallet not connected (read-only)</span>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Upcoming &amp; Recent Games</h2>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div id="games" class="games"></div>
+      <p id="gamesEmpty" class="muted" hidden>No games found. The contract owner can add games with the contract's createGame function.</p>
+    </section>
+
+    <section>
+      <h2>Leaderboard</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Player</th><th>Correct</th><th>Scored</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <p id="leaderboardEmpty" class="muted" hidden>No predictions yet — be the first on the board.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Local demo: run <code>npx hardhat node</code>, deploy with
+      <code>npm run deploy</code>, and point MetaMask at http://127.0.0.1:8545.
+      Contract text is escaped before rendering.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
