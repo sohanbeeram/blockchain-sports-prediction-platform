@@ -1,0 +1,26 @@
+
+
+  SportsPrediction
+    games
+      ✔ lets the owner create games and stores the matchup
+      ✔ rejects game creation by non-owners
+      ✔ rejects empty teams and start times in the past
+    predictions
+      ✔ records a prediction and emits an event
+      ✔ allows only one prediction per user per game
+      ✔ rejects invalid picks and unknown games
+      ✔ locks predictions once the game starts
+      ✔ lets a user predict on multiple games without duplicate player entries
+    resolution and leaderboard
+      ✔ only the owner can resolve, and only after the game starts
+      ✔ cannot settle before the game is resolved
+      ✔ tracks accuracy correctly across users and games
+      ✔ scores each prediction only once (no double counting)
+      ✔ does not score users who never predicted
+    ownership
+      ✔ transfers ownership and blocks the old owner
+      ✔ rejects transfer to the zero address
+
+
+  15 passing (1s)
+
