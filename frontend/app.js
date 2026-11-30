@@ -101,7 +101,7 @@ async function renderGames() {
     const start = Number(game.startTime);
     const started = now >= start;
     const winnerName =
-      game.winner === PICK_HOME ? game.homeTeam : game.awayTeam;
+      Number(game.winner) === PICK_HOME ? game.homeTeam : game.awayTeam;
 
     let statusText;
     if (game.resolved) {
